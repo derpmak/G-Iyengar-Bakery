@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>G Iyengar Bakery | Fresh Bakes &amp; Pre-Order Cakes in Basaveshwar Nagar</title>
+  <style>
+    /* Warm & Sweet Bakery Color Palette */
+    :root {
+      --bg-cream: #FFFBF5;
+      --bg-peach: #FDECE0;
+      --bg-card: #FFFFFF;
+      --cocoa-dark: #4A2511;
+      --cocoa-medium: #7C3E26;
+      --berry-sweet: #C85A53;
+      --berry-hover: #AD4640;
+      --text-body: #5C4338;
+      --border-soft: #F0D9C8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--text-body);
+      line-height: 1.6;
+    }
+
+    h1, h2, h3, .brand-title {
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--cocoa-dark);
+    }
+
+    /* Header & Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: rgba(255, 251, 245, 0.96);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .nav-container {
+      max-width: 1050px;
+      margin: 0 auto;
+      padding: 1rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Text-only brand styling (no fabricated logo) */
+    .brand-title {
+      font-size: 1.45rem;
+      font-weight: bold;
+      text-decoration: none;
+      color: var(--cocoa-dark);
+      letter-spacing: -0.3px;
+    }
+
+    .brand-subtitle {
+      display: block;
+      font-family: sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--berry-sweet);
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--cocoa-dark);
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--berry-sweet);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: 1px solid var(--border-soft);
+      border-radius: 6px;
+      padding: 0.35rem 0.65rem;
+      font-size: 1.25rem;
+      color: var(--cocoa-dark);
+      cursor: pointer;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, #FDECE0 0%, #FFF6EB 55%, #FADCD0 100%);
+      padding: 4.5rem 1.25rem;
+      text-align: center;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .hero-inner {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .badge {
+      display: inline-block;
+      background-color: #FFFFFF;
+      color: var(--cocoa-medium);
+      border: 1px solid var(--border-soft);
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero h1 {
+      font-size: 2.5rem;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      margin-bottom: 2rem;
+      color: var(--text-body);
+    }
+
+    .btn-group {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background-color: var(--berry-sweet);
+      color: #FFFFFF;
+      text-decoration: none;
+      padding: 0.8rem 1.6rem;
+      border-radius: 8px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: background-color 0.2s;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--berry-hover);
+    }
+
+    .btn-secondary {
+      background-color: #FFFFFF;
+      color: var(--cocoa-dark);
+      text-decoration: none;
+      padding: 0.8rem 1.6rem;
+      border-radius: 8px;
+      font-weight: 600;
+      border: 1px solid var(--cocoa-medium);
+      font-size: 0.95rem;
+      transition: background-color 0.2s;
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--bg-peach);
+    }
+
+    /* Common Section Layout */
+    section {
+      max-width: 1050px;
+      margin: 0 auto;
+      padding: 4rem 1.25rem;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .section-header h2 {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-header p {
+      color: var(--text-body);
+      max-width: 580px;
+      margin: 0 auto;
+    }
+
+    /* About Section */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem;
+      align-items: center;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 2.25rem;
+    }
+
+    .about-highlights {
+      background-color: var(--bg-peach);
+      border-radius: 12px;
+      padding: 1.75rem;
+    }
+
+    .highlight-item {
+      margin-bottom: 1.1rem;
+    }
+
+    .highlight-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .highlight-item strong {
+      display: block;
+      color: var(--cocoa-dark);
+      font-size: 1.05rem;
+    }
+
+    /* Bestsellers Menu Grid */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .menu-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .menu-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(74, 37, 17, 0.06);
+    }
+
+    .tag-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.75rem;
+    }
+
+    .diet-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.2rem 0.55rem;
+      border-radius: 4px;
+      text-transform: uppercase;
+    }
+
+    .veg {
+      background-color: #E7F6EC;
+      color: #1E6B38;
+    }
+
+    .egg {
+      background-color: #FEF0E6;
+      color: #B85214;
+    }
+
+    .price-pill {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--berry-sweet);
+    }
+
+    .menu-card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 0.5rem;
+    }
+
+    /* Cake Pre-Order Section */
+    .preorder-wrapper {
+      background-color: var(--bg-peach);
+      border-top: 1px solid var(--border-soft);
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .preorder-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 2.5rem;
+      align-items: start;
+    }
+
+    .cake-info-list {
+      list-style: none;
+      margin-top: 1.25rem;
+    }
+
+    .cake-info-list li {
+      padding: 0.55rem 0;
+      border-bottom: 1px dashed var(--border-soft);
+    }
+
+    .order-form {
+      background-color: var(--bg-card);
+      padding: 2rem;
+      border-radius: 14px;
+      border: 1px solid var(--border-soft);
+    }
+
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--cocoa-dark);
+      margin-bottom: 0.35rem;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.65rem 0.85rem;
+      border: 1px solid #DFC4B0;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      background-color: var(--bg-cream);
+      color: var(--cocoa-dark);
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--berry-sweet);
+      background-color: #FFFFFF;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.85rem;
+    }
+
+    .confirmation-box {
+      display: none;
+      margin-top: 1rem;
+      padding: 0.9rem;
+      border-radius: 8px;
+      background-color: #E7F6EC;
+      color: #1E6B38;
+      font-size: 0.9rem;
+      font-weight: 500;
+      text-align: center;
+    }
+
+    /* Visit & Contact Section */
+    .contact-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 2.25rem;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      text-align: center;
+    }
+
+    .contact-box h3 {
+      font-size: 1.15rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .contact-link {
+      display: inline-block;
+      margin-top: 0.5rem;
+      color: var(--berry-sweet);
+      font-weight: 600;
+      text-decoration: none;
+      border-bottom: 1px solid var(--berry-sweet);
+    }
+
+    .contact-link:hover {
+      color: var(--cocoa-dark);
+      border-color: var(--cocoa-dark);
+    }
+
+    /* Footer */
+    footer {
+      background-color: var(--cocoa-dark);
+      color: #F5E6DA;
+      text-align: center;
+      padding: 2rem 1.25rem;
+      font-size: 0.9rem;
+    }
+
+    /* Mobile Responsive Rules */
+    @media (max-width: 768px) {
+      .menu-toggle {
+        display: block;
+      }
+
+      nav ul {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background-color: var(--bg-cream);
+        border-bottom: 1px solid var(--border-soft);
+        padding: 1rem 1.25rem;
+        gap: 0.85rem;
+      }
+
+      nav ul.open {
+        display: flex;
+      }
+
+      .hero h1 {
+        font-size: 1.95rem;
+      }
+
+      .about-grid,
+      .menu-grid,
+      .preorder-grid,
+      .contact-card,
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="brand-title">
+        G Iyengar Bakery
+        <span class="brand-subtitle">Basaveshwar Nagar &bull; Est. 15 Years</span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu">&#9776;</button>
+
+      <nav>
+        <ul id="navLinks">
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#menu">Daily Bestsellers</a></li>
+          <li><a href="#preorder">Pre-Order Cakes</a></li>
+          <li><a href="#contact">Visit Us</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <div class="hero">
+    <div class="hero-inner">
+      <span class="badge">Serving Basaveshwar Nagar for 15 Years</span>
+      <h1>Warm, Freshly Baked Treats Every Day</h1>
+      <p>
+        From our signature flaky Egg &amp; Paneer Puffs to soft, sweet Donuts—and now custom celebration cakes baked to order.
+      </p>
+      <div class="btn-group">
+        <a href="#menu" class="btn-primary">See Daily Bestsellers</a>
+        <a href="#preorder" class="btn-secondary">Pre-Order a Cake</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- About Section -->
+  <section id="about">
+    <div class="about-grid">
+      <div>
+        <h2>15 Years in Basaveshwar Nagar</h2>
+        <p style="margin-top: 0.75rem; margin-bottom: 1rem;">
+          For the past 15 years, <strong>G Iyengar Bakery</strong> has been a beloved afternoon and evening stop in 3rd Stage, Basaveshwar Nagar. Every batch is baked with care to deliver crisp layers, comforting flavors, and honest neighborhood prices.
+        </p>
+        <p>
+          Whether you are stopping by for a hot evening puff with tea or planning a family birthday, we bring warmth and sweetness to every bite.
+        </p>
+      </div>
+      <div class="about-highlights">
+        <div class="highlight-item">
+          <strong>&#128338; Daily Opening Hours</strong>
+          <span>12:00 PM – 9:00 PM (Open all days)</span>
+        </div>
+        <div class="highlight-item">
+          <strong>&#127856; New: Custom Pre-Order Cakes</strong>
+          <span>Freshly frosted cakes available via advance pre-order</span>
+        </div>
+        <div class="highlight-item">
+          <strong>&#128205; Neighborhood Location</strong>
+          <span>8th Main Cross Rd, 3rd Stage 4th Block, Basaveshwar Nagar</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Daily Bestsellers Menu -->
+  <section id="menu">
+    <div class="section-header">
+      <h2>Our Daily Bestsellers</h2>
+      <p>Freshly baked batches ready every afternoon from 12:00 PM onwards.</p>
+    </div>
+
+    <div class="menu-grid">
+      <!-- Item 1: Egg Puff -->
+      <div class="menu-card">
+        <div>
+          <div class="tag-row">
+            <span class="diet-tag egg">Contains Egg</span>
+            <span class="price-pill">&#8377;25</span>
+          </div>
+          <h3>Classic Egg Puff</h3>
+          <p>Golden, multi-layered flaky puff pastry filled with a spiced half-boiled egg and savory onion masala.</p>
+        </div>
+      </div>
+
+      <!-- Item 2: Paneer Puff -->
+      <div class="menu-card">
+        <div>
+          <div class="tag-row">
+            <span class="diet-tag veg">100% Veg</span>
+            <span class="price-pill">&#8377;30</span>
+          </div>
+          <h3>Spiced Paneer Puff</h3>
+          <p>Crisp, buttery puff pastry stuffed with soft cubes of marinated paneer, aromatic spices, and herbs.</p>
+        </div>
+      </div>
+
+      <!-- Item 3: Donut -->
+      <div class="menu-card">
+        <div>
+          <div class="tag-row">
+            <span class="diet-tag veg">Sweet Treat</span>
+            <span class="price-pill">&#8377;30</span>
+          </div>
+          <h3>Sweet Glazed Donut</h3>
+          <p>Soft, pillowy fried ring donut finished with a light sweet glaze—an all-time favorite with kids and adults alike.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pre-Order Cakes Section -->
+  <div class="preorder-wrapper" id="preorder">
+    <section>
+      <div class="preorder-grid">
+        <div>
+          <span class="badge" style="margin-bottom: 0.75rem;">New Offering</span>
+          <h2>Pre-Order Custom Celebration Cakes</h2>
+          <p style="margin-top: 0.75rem;">
+            Planning a birthday, anniversary, or special occasion? G Iyengar Bakery now accepts advance pre-orders for freshly baked cakes made just for your celebration.
+          </p>
+          <ul class="cake-info-list">
+            <li><strong>Popular Flavors:</strong> Chocolate Truffle, Black Forest, Pineapple, Butterscotch &amp; Vanilla</li>
+            <li><strong>Sizes Available:</strong> 0.5 kg, 1 kg, and 2 kg</li>
+            <li><strong>Advance Notice:</strong> Please place your pre-order at least 24 hours before pickup</li>
+            <li><strong>Pickup Window:</strong> Between 12:00 PM and 9:00 PM at our Basaveshwar Nagar store</li>
+          </ul>
+        </div>
+
+        <!-- Interactive Cake Pre-Order Form -->
+        <form class="order-form" id="cakeOrderForm">
+          <h3 style="margin-bottom: 1rem;">Request a Cake Pre-Order</h3>
+
+          <div class="form-group">
+            <label for="custName">Your Name *</label>
+            <input type="text" id="custName" required placeholder="Enter your full name" />
+          </div>
+
+          <div class="form-group">
+            <label for="custPhone">Phone / WhatsApp Number *</label>
+            <input type="tel" id="custPhone" required placeholder="e.g., 98765 43210" />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="cakeFlavor">Cake Flavor *</label>
+              <select id="cakeFlavor" required>
+                <option value="Chocolate Truffle">Chocolate Truffle</option>
+                <option value="Black Forest">Black Forest</option>
+                <option value="Pineapple">Fresh Pineapple</option>
+                <option value="Butterscotch">Butterscotch</option>
+                <option value="Classic Vanilla">Classic Vanilla</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="cakeWeight">Weight *</label>
+              <select id="cakeWeight" required>
+                <option value="0.5 kg">0.5 kg</option>
+                <option value="1 kg" selected>1 kg</option>
+                <option value="2 kg">2 kg</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="pickupDate">Pickup Date *</label>
+            <input type="date" id="pickupDate" required />
+          </div>
+
+          <div class="form-group">
+            <label for="cakeMessage">Message on Cake / Preferences (Eggless, etc.)</label>
+            <textarea id="cakeMessage" rows="2" placeholder="e.g., Happy Birthday Aarav! (Eggless preferred)"></textarea>
+          </div>
+
+          <button type="submit" class="btn-primary" style="width: 100%;">Submit Cake Pre-Order</button>
+
+          <div class="confirmation-box" id="orderConfirmation"></div>
+        </form>
+      </div>
+    </section>
+  </div>
+
+  <!-- Visit & Contact Section -->
+  <section id="contact">
+    <div class="section-header">
+      <h2>Visit G Iyengar Bakery</h2>
+      <p>Drop by for fresh evening snacks or call us to confirm your cake pre-order.</p>
+    </div>
+
+    <div class="contact-card">
+      <div class="contact-box">
+        <h3>&#128205; Store Address</h3>
+        <p>8th Main Cross Rd, 3rd Stage 4th Block, 3rd Stage, Basaveshwar Nagar, Bengaluru, Karnataka 560079</p>
+        <a href="https://www.google.com/maps/search/?api=1&query=8th+Main+Cross+Rd,+3rd+Stage+4th+Block,+Basaveshwar+Nagar,+Bengaluru,+Karnataka+560079" target="_blank" rel="noopener" class="contact-link">
+          Open in Google Maps
+        </a>
+      </div>
+
+      <div class="contact-box">
+        <h3>&#128338; Bakery Hours</h3>
+        <p>Monday – Sunday<br /><strong>12:00 PM – 9:00 PM</strong></p>
+      </div>
+
+      <div class="contact-box">
+        <h3>&#128222; Phone &amp; Orders</h3>
+        <p>Call or WhatsApp:<br /><strong>+91 76450 39622</strong></p>
+        <div style="margin-top: 0.4rem;">
+          <a href="tel:+917645039622" class="contact-link" style="margin-right: 0.75rem;">Call Now</a>
+          <a href="https://wa.me/917645039622?text=Hi%20G%20Iyengar%20Bakery!%20I%20would%20like%20to%20enquire%20about%20a%20cake%20pre-order." target="_blank" rel="noopener" class="contact-link">WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p><strong>G Iyengar Bakery</strong> &bull; 8th Main Cross Rd, 3rd Stage, Basaveshwar Nagar, Bengaluru 560079</p>
+    <p style="margin-top: 0.35rem; font-size: 0.82rem; opacity: 0.85;">
+      &copy; 2026 G Iyengar Bakery &bull; Phone: +91 76450 39622
+    </p>
+  </footer>
+
+  <!-- Vanilla JavaScript for Mobile Nav & Interactive Form -->
+  <script>
+    // Mobile Menu Toggle
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+
+    menuToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+    });
+
+    // Close mobile menu when a link is clicked
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+      });
+    });
+
+    // Set minimum pickup date to today
+    const dateInput = document.getElementById('pickupDate');
+    const today = new Date().toISOString().split('T')[0];
+    dateInput.setAttribute('min', today);
+
+    // Cake Pre-Order Form Submission
+    const orderForm = document.getElementById('cakeOrderForm');
+    const confirmationBox = document.getElementById('orderConfirmation');
+
+    orderForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      const name = document.getElementById('custName').value.trim();
+      const flavor = document.getElementById('cakeFlavor').value;
+      const weight = document.getElementById('cakeWeight').value;
+      const date = document.getElementById('pickupDate').value;
+
+      confirmationBox.style.display = 'block';
+      confirmationBox.innerHTML =
+        `Thank you, <strong>${name}</strong>! Your pre-order request for a <strong>${weight} ${flavor}</strong> cake on <strong>${date}</strong> has been noted. We will call you from 7645039622 shortly to confirm!`;
+
+      orderForm.reset();
+    });
+  </script>
+
+</body>
+</html>
